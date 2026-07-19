@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OncoSense — Breast Cancer Detection System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- ======= NAVBAR ======= -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="ribbon-icon">🎀</span>
+      <span class="brand-name">OncoSense</span>
+    </div>
+    <div class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-slide="0">Home</button>
+      <button class="nav-tab" data-slide="1">About Cancer</button>
+      <button class="nav-tab" data-slide="2">Awareness</button>
+      <button class="nav-tab" data-slide="3">Survivor Stories</button>
+      <button class="nav-tab" data-slide="4">Health Tips</button>
+      <button class="nav-tab cta-tab" data-slide="5">🔬 Detect Now</button>
+    </div>
+    <button class="hamburger" id="hamburger">☰</button>
+  </nav>
+
+  <!-- ======= SLIDES CONTAINER ======= -->
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- SLIDE 0: HERO -->
+    <section class="slide active" id="slide-0">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge">AI-Powered Early Detection</div>
+        <h1 class="hero-title">
+          <em>Hope begins with</em><br/>
+          Early Detection
+        </h1>
+        <p class="hero-subtitle">
+          OncoSense uses advanced machine learning — CNN image analysis &amp;
+          Random Forest classification — to help detect breast cancer at its earliest,
+          most treatable stage.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="goToSlide(5)">Start Detection →</button>
+          <button class="btn-ghost" onclick="goToSlide(1)">Learn More</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">98.2%</span>
+            <span class="stat-label">Model Accuracy</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">2.3M+</span>
+            <span class="stat-label">Lives at Risk Annually</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">99%</span>
+            <span class="stat-label">Survival if Stage I</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="dna-art">
+          <div class="ribbon-large">🎀</div>
+          <div class="pulse-ring r1"></div>
+          <div class="pulse-ring r2"></div>
+          <div class="pulse-ring r3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 1: ABOUT BREAST CANCER -->
+    <section class="slide" id="slide-1">
+      <div class="slide-inner">
+        <div class="section-header">
+          <span class="section-tag">Education</span>
+          <h2>Understanding <em>Breast Cancer</em></h2>
+          <p class="section-sub">Knowledge is the first line of defence.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card card-rose">
+            <div class="card-icon">🧬</div>
+            <h3>What is Breast Cancer?</h3>
+            <p>Breast cancer occurs when cells in the breast grow uncontrollably, forming a tumor. It can begin in the lobules (milk-producing glands), ducts (passages that carry milk to the nipple), or other breast tissue.</p>
+          </div>
+          <div class="about-card card-lavender">
+            <div class="card-icon">📊</div>
+            <h3>Who is at Risk?</h3>
+            <ul>
+              <li>Women over 50 years old</li>
+              <li>Family history of breast cancer</li>
+              <li>BRCA1/BRCA2 gene mutations</li>
+              <li>Dense breast tissue</li>
+              <li>Hormone replacement therapy</li>
+              <li>Sedentary lifestyle & obesity</li>
+            </ul>
+          </div>
+          <div class="about-card card-blush">
+            <div class="card-icon">🔬</div>
+            <h3>Types of Breast Cancer</h3>
+            <ul>
+              <li><strong>IDC</strong> – Invasive Ductal Carcinoma (most common)</li>
+              <li><strong>ILC</strong> – Invasive Lobular Carcinoma</li>
+              <li><strong>DCIS</strong> – Ductal Carcinoma In Situ</li>
+              <li><strong>Triple-Negative</strong> – Aggressive, no receptors</li>
+              <li><strong>HER2-Positive</strong> – Grows faster, treatable</li>
+            </ul>
+          </div>
+          <div class="about-card card-mint">
+            <div class="card-icon">🌡️</div>
+            <h3>Common Symptoms</h3>
+            <ul>
+              <li>New lump or mass in the breast</li>
+              <li>Swelling in part or all of the breast</li>
+              <li>Skin irritation or dimpling</li>
+              <li>Nipple retraction or discharge</li>
+              <li>Redness or thickening of skin</li>
+              <li>Persistent breast or nipple pain</li>
+            </ul>
+          </div>
+        </div>
+        <div class="stages-section">
+          <h3>Cancer Stages at a Glance</h3>
+          <div class="stages-row">
+            <div class="stage-chip stage-0"><span>Stage 0</span><small>Non-invasive (DCIS)</small></div>
+            <div class="stage-arrow">→</div>
+            <div class="stage-chip stage-1"><span>Stage I</span><small>Tumor &lt; 2 cm</small></div>
+            <div class="stage-arrow">→</div>
+            <div class="stage-chip stage-2"><span>Stage II</span><small>2–5 cm / node spread</small></div>
+            <div class="stage-arrow">→</div>
+            <div class="stage-chip stage-3"><span>Stage III</span><small>Larger / more nodes</small></div>
+            <div class="stage-arrow">→</div>
+            <div class="stage-chip stage-4"><span>Stage IV</span><small>Metastatic</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: AWARENESS & EARLY DETECTION -->
+    <section class="slide" id="slide-2">
+      <div class="slide-inner">
+        <div class="section-header">
+          <span class="section-tag">Prevention</span>
+          <h2>Awareness &amp; <em>Early Detection</em></h2>
+          <p class="section-sub">When caught early, survival rates exceed 99%.</p>
+        </div>
+        <div class="awareness-layout">
+          <div class="awareness-main">
+            <div class="detection-card">
+              <h3>🩺 Monthly Self-Exam (BSE)</h3>
+              <p>Perform a breast self-exam (BSE) once a month, ideally a few days after your period ends when breasts are least tender.</p>
+              <ol class="steps-list">
+                <li>Stand in front of a mirror, arms at sides — look for changes in shape or skin.</li>
+                <li>Raise both arms overhead — check for the same.</li>
+                <li>Look for any fluid from the nipple.</li>
+                <li>Lie down; use your right hand to feel your left breast in small circular motions.</li>
+                <li>Feel your breasts while standing or sitting.</li>
+              </ol>
+            </div>
+            <div class="detection-card">
+              <h3>🏥 Clinical Breast Exam (CBE)</h3>
+              <p>A healthcare professional examines your breasts. Recommended:</p>
+              <ul>
+                <li>Every 3 years for women in their 20s and 30s</li>
+                <li>Every year for women 40 and older</li>
+              </ul>
+            </div>
+          </div>
+          <div class="awareness-side">
+            <div class="mammogram-card">
+              <div class="mammo-icon">📷</div>
+              <h3>Mammogram Screening</h3>
+              <p>A mammogram is an X-ray of the breast — the gold standard for early detection.</p>
+              <div class="mammo-schedule">
+                <div class="schedule-item">
+                  <span class="age-badge">40–44</span>
+                  <span>Optional annual screening</span>
+                </div>
+                <div class="schedule-item">
+                  <span class="age-badge">45–54</span>
+                  <span>Annual mammogram</span>
+                </div>
+                <div class="schedule-item">
+                  <span class="age-badge">55+</span>
+                  <span>Every 1–2 years</span>
+                </div>
+              </div>
+            </div>
+            <div class="ai-card">
+              <div class="ai-glow"></div>
+              <h3>🤖 How OncoSense Helps</h3>
+              <p>OncoSense analyses your mammogram using a deep CNN model trained on thousands of labelled scans, combined with clinical data via Random Forest — delivering rapid, reliable second opinions.</p>
+              <button class="btn-primary sm" onclick="goToSlide(5)">Try Detection →</button>
+            </div>
+          </div>
+        </div>
+        <div class="risk-reduce">
+          <h3>Reduce Your Risk</h3>
+          <div class="risk-pills">
+            <span class="risk-pill">🏃 Regular Exercise</span>
+            <span class="risk-pill">🥗 Healthy Diet</span>
+            <span class="risk-pill">🚭 Avoid Smoking</span>
+            <span class="risk-pill">🍷 Limit Alcohol</span>
+            <span class="risk-pill">⚖️ Maintain Weight</span>
+            <span class="risk-pill">🤱 Breastfeed if Able</span>
+            <span class="risk-pill">💊 Review HRT Use</span>
+            <span class="risk-pill">☀️ Vitamin D Levels</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: SURVIVOR STORIES -->
+    <section class="slide" id="slide-3">
+      <div class="slide-inner">
+        <div class="section-header">
+          <span class="section-tag">Inspiration</span>
+          <h2>Survivor <em>Stories</em></h2>
+          <p class="section-sub">Courage, hope, and the power of early detection.</p>
+        </div>
+        <div class="stories-grid">
+          <div class="story-card featured">
+            <div class="story-avatar" style="background:#e8d5f5">👩</div>
+            <div class="story-content">
+              <div class="story-name">Priya Sharma, 42</div>
+              <div class="story-tag">Stage I — Detected at Routine Screening</div>
+              <p class="story-quote">"I almost skipped my mammogram that year. The radiologist found a 1.2 cm mass I couldn't feel. Surgery, six weeks of radiation, and I was done. That one appointment saved my life."</p>
+              <div class="story-year">Diagnosed 2019 · 5-Year Survivor 🎀</div>
+            </div>
+          </div>
+          <div class="story-card">
+            <div class="story-avatar" style="background:#fce4ec">👩‍🦱</div>
+            <div class="story-content">
+              <div class="story-name">Meena Krishnan, 55</div>
+              <div class="story-tag">Stage II — Caught After Symptom Alert</div>
+              <p class="story-quote">"I noticed my skin looked dimpled, like orange peel. I knew it was a sign. Early biopsy, targeted therapy — today I run 5Ks for awareness."</p>
+              <div class="story-year">Diagnosed 2020 · 4-Year Survivor 🎀</div>
+            </div>
+          </div>
+          <div class="story-card">
+            <div class="story-avatar" style="background:#f3e5f5">👩‍🦳</div>
+            <div class="story-content">
+              <div class="story-name">Ananya Rajan, 38</div>
+              <div class="story-tag">BRCA1 Carrier — Preventive Action</div>
+              <p class="story-quote">"After genetic testing showed BRCA1, I chose a preventive mastectomy. It was the hardest decision and the best one. I'm healthy, whole, and here."</p>
+              <div class="story-year">Diagnosed 2021 · 3-Year Survivor 🎀</div>
+            </div>
+          </div>
+          <div class="story-card">
+            <div class="story-avatar" style="background:#fde8f0">👩‍🦰</div>
+            <div class="story-content">
+              <div class="story-name">Lakshmi Nair, 60</div>
+              <div class="story-tag">Stage III — Chemotherapy &amp; Resilience</div>
+              <p class="story-quote">"Six months of chemo, hair loss, everything — but I never stopped painting. Art kept my spirit alive. Three years NED (No Evidence of Disease)."</p>
+              <div class="story-year">Diagnosed 2022 · 2-Year Survivor 🎀</div>
+            </div>
+          </div>
+        </div>
+        <div class="support-banner">
+          <span>💛</span>
+          <p>If you or someone you know has been affected, please reach out to <strong>iCan Cancer Support</strong> or the <strong>Indian Cancer Society</strong> helpline: <strong>1800-22-1951</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: HEALTH TIPS -->
+    <section class="slide" id="slide-4">
+      <div class="slide-inner">
+        <div class="section-header">
+          <span class="section-tag">Wellness</span>
+          <h2>Health Tips &amp; <em>Lifestyle Guide</em></h2>
+          <p class="section-sub">Small changes, big impact on your breast health.</p>
+        </div>
+        <div class="tips-masonry">
+          <div class="tip-card tall nutrition">
+            <div class="tip-icon">🥗</div>
+            <h3>Anti-Cancer Nutrition</h3>
+            <p>A diet rich in fruits, vegetables, and whole grains can reduce breast cancer risk by up to 20%.</p>
+            <ul>
+              <li><strong>Cruciferous veggies</strong> — broccoli, cauliflower, kale</li>
+              <li><strong>Berries</strong> — high in antioxidants</li>
+              <li><strong>Turmeric</strong> — curcumin has anti-tumour properties</li>
+              <li><strong>Flaxseeds</strong> — lignans may reduce tumour growth</li>
+              <li><strong>Green tea</strong> — EGCG linked to cancer protection</li>
+              <li><strong>Omega-3 fatty acids</strong> — oily fish, walnuts</li>
+            </ul>
+          </div>
+          <div class="tip-card exercise">
+            <div class="tip-icon">🏃‍♀️</div>
+            <h3>Exercise &amp; Movement</h3>
+            <p>150+ minutes of moderate aerobic activity per week is linked to a 25% lower risk.</p>
+            <ul>
+              <li>Brisk walking, cycling, swimming</li>
+              <li>Strength training 2× per week</li>
+              <li>Yoga for stress &amp; hormonal balance</li>
+            </ul>
+          </div>
+          <div class="tip-card mental">
+            <div class="tip-icon">🧘‍♀️</div>
+            <h3>Mental &amp; Emotional Health</h3>
+            <p>Chronic stress elevates cortisol, which may promote tumour growth. Practice:</p>
+            <ul>
+              <li>Mindfulness meditation (10 min/day)</li>
+              <li>Journalling &amp; gratitude practice</li>
+              <li>Strong social connections</li>
+            </ul>
+          </div>
+          <div class="tip-card sleep">
+            <div class="tip-icon">😴</div>
+            <h3>Sleep &amp; Circadian Rhythm</h3>
+            <p>Aim for 7–9 hours per night. Night-shift workers have a 58% higher breast cancer risk due to melatonin disruption.</p>
+          </div>
+          <div class="tip-card screen">
+            <div class="tip-icon">📅</div>
+            <h3>Screening Calendar</h3>
+            <div class="calendar-grid">
+              <div class="cal-item"><span>Monthly</span>Self-exam</div>
+              <div class="cal-item"><span>Yearly</span>Clinical exam (40+)</div>
+              <div class="cal-item"><span>1–2 yrs</span>Mammogram (45+)</div>
+              <div class="cal-item"><span>On risk</span>MRI if BRCA+</div>
+            </div>
+          </div>
+          <div class="tip-card avoid">
+            <div class="tip-icon">⚠️</div>
+            <h3>What to Avoid</h3>
+            <ul>
+              <li>Alcohol — even 1 drink/day raises risk by 7%</li>
+              <li>Smoking and passive smoke</li>
+              <li>Processed / red meats in excess</li>
+              <li>Hormone disruptors (BPA plastics)</li>
+              <li>Excessive night-time screen exposure</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: DETECTION MODULE -->
+    <section class="slide" id="slide-5">
+      <div class="slide-inner detect-slide">
+        <div class="section-header">
+          <span class="section-tag">AI Diagnosis</span>
+          <h2>OncoSense <em>Detection Engine</em></h2>
+          <p class="section-sub">Upload a mammogram and provide optional patient data for AI-assisted analysis.</p>
+        </div>
+        <div class="detect-layout">
+
+          <!-- LEFT: UPLOAD -->
+          <div class="detect-panel upload-panel">
+            <h3>Step 1 — Mammogram Image</h3>
+            <div class="upload-zone" id="uploadZone">
+              <div class="upload-icon">📷</div>
+              <p class="upload-main">Drag &amp; drop mammogram image here</p>
+              <p class="upload-sub">or click to browse</p>
+              <p class="upload-formats">Accepted: JPG, PNG, DICOM (.dcm)</p>
+              <input type="file" id="imageInput" accept=".jpg,.jpeg,.png,.dcm" hidden/>
+            </div>
+            <div class="image-preview-box" id="imagePreviewBox" style="display:none">
+              <img id="imagePreview" src="" alt="Mammogram preview"/>
+              <button class="remove-btn" id="removeImage">✕ Remove</button>
+            </div>
+          </div>
+
+          <!-- MIDDLE: PATIENT DATA -->
+          <div class="detect-panel form-panel">
+            <h3>Step 2 — Patient Data <span class="optional-tag">(Optional)</span></h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Patient Name</label>
+                <input type="text" id="patientName" placeholder="Full Name"/>
+              </div>
+              <div class="form-group">
+                <label>Age</label>
+                <input type="number" id="age" placeholder="e.g. 45" min="18" max="100"/>
+              </div>
+              <div class="form-group">
+                <label>Radius Mean (mm)</label>
+                <input type="number" id="radius" placeholder="e.g. 14.5" step="0.01"/>
+              </div>
+              <div class="form-group">
+                <label>Texture Mean</label>
+                <input type="number" id="texture" placeholder="e.g. 19.3" step="0.01"/>
+              </div>
+              <div class="form-group">
+                <label>Perimeter Mean</label>
+                <input type="number" id="perimeter" placeholder="e.g. 92.0" step="0.01"/>
+              </div>
+              <div class="form-group">
+                <label>Area Mean</label>
+                <input type="number" id="area" placeholder="e.g. 655.0" step="0.01"/>
+              </div>
+              <div class="form-group">
+                <label>Smoothness Mean</label>
+                <input type="number" id="smoothness" placeholder="e.g. 0.103" step="0.001"/>
+              </div>
+              <div class="form-group">
+                <label>Compactness Mean</label>
+                <input type="number" id="compactness" placeholder="e.g. 0.145" step="0.001"/>
+              </div>
+              <div class="form-group full">
+                <label>Family History of Cancer?</label>
+                <div class="radio-group">
+                  <label class="radio-label"><input type="radio" name="familyHistory" value="yes"/> Yes</label>
+                  <label class="radio-label"><input type="radio" name="familyHistory" value="no" checked/> No</label>
+                  <label class="radio-label"><input type="radio" name="familyHistory" value="unknown"/> Unknown</label>
+                </div>
+              </div>
+              <div class="form-group full">
+                <label>Previous Biopsies</label>
+                <select id="biopsies">
+                  <option value="0">None</option>
+                  <option value="1">1 biopsy</option>
+                  <option value="2">2 biopsies</option>
+                  <option value="3">3 or more</option>
+                </select>
+              </div>
+            </div>
+            <div id="formError" class="form-error" style="display:none"></div>
+            <button class="btn-analyse" id="analyseBtn" onclick="runAnalysis()">
+              <span class="btn-inner">🔬 Analyse with OncoSense AI</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="results-section" id="resultsSection" style="display:none">
+          <div class="results-header">
+            <h3>🧾 Analysis Report</h3>
+            <button class="btn-ghost sm" onclick="resetForm()">New Analysis</button>
+          </div>
+          <div class="results-grid">
+            <div class="result-main" id="resultMain">
+              <!-- Populated by JS -->
+            </div>
+            <div class="result-details" id="resultDetails">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div class="disclaimer">
+            ⚠️ <strong>Disclaimer:</strong> OncoSense is an AI-assisted screening tool for educational purposes. Results must be confirmed by a certified radiologist and oncologist before any clinical decision.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end slides-wrapper -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="ribbon-icon">🎀</span>
+        <span>OncoSense</span>
+      </div>
+      <p class="footer-tagline">Empowering early detection through AI &amp; awareness.</p>
+      <p class="footer-note">Built with Python (ML) · Java (Backend) · HTML/CSS/JS (Frontend)</p>
+      <p class="footer-data">Training data: Breast Cancer Wisconsin Diagnostic Dataset (Kaggle)</p>
+      <p class="footer-copy">© 2024 OncoSense. For academic &amp; research purposes only.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

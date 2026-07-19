@@ -1,0 +1,4 @@
+com\oncosense\model\PredictionResponse.class
+com\oncosense\controller\PredictionController.class
+com\oncosense\OncoSenseApplication.class
+com\oncosense\service\PredictionService.class
