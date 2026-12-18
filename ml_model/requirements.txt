@@ -1,9 +1,9 @@
 flask
 flask-cors
-numpy==2.0.0
+numpy==1.26.4
 opencv-python-headless
 joblib
-scikit-learn==1.6.1
+scikit-learn==1.4.2
 reportlab
 gunicorn
-tflite-runtime==2.19.0
+onnxruntime
