@@ -1,0 +1,15 @@
+<input type="file" id="f">
+<button onclick="test()">Test Predict</button>
+<p id="out"></p>
+<script>
+async function test(){
+  const file = document.getElementById('f').files[0];
+  const fd = new FormData(); fd.append('file', file);
+  document.getElementById('out').innerText = "Loading... wait 40 sec...";
+  try{
+    const r = await fetch("https://oncosense-1-cb5g.onrender.com/api/predict", {method:"POST", body: fd});
+    const j = await r.json();
+    document.getElementById('out').innerText = JSON.stringify(j);
+  }catch(e){ document.getElementById('out').innerText = "ERROR: "+e; }
+}
+</script>
