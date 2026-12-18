@@ -4,7 +4,7 @@ import numpy as np
 import cv2
 import os
 import joblib
-import tflite_runtime.interpreter as tflite
+import onnxruntime as ort
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image as RLImage
 from reportlab.lib.styles import getSampleStyleSheet
 
@@ -35,12 +35,10 @@ def home():
 def health():
     return jsonify({"status": "ok", "models": "loaded"})
 
-print("Loading TFLite model...")
-interpreter = tflite.Interpreter(model_path="breast_cancer_cnn.tflite")
-interpreter.allocate_tensors()
-input_details = interpreter.get_input_details()
-output_details = interpreter.get_output_details()
-print("TFLite loaded!")
+print("Loading ONNX model...")
+sess = ort.InferenceSession("breast_cancer_cnn.onnx", providers=["CPUExecutionProvider"])
+input_name = sess.get_inputs()[0].name
+print("ONNX loaded!")
 
 try:
     rf_model = joblib.load("rf_model.pkl")
@@ -106,9 +104,7 @@ def predict():
         img_resized = cv2.resize(img, (IMG_SIZE, IMG_SIZE))
         img_norm = img_resized / 255.0
         img_input = np.expand_dims(img_norm, axis=0).astype(np.float32)
-        interpreter.set_tensor(input_details[0]['index'], img_input)
-        interpreter.invoke()
-        cnn_prob = float(interpreter.get_tensor(output_details[0]['index'])[0][0])
+        cnn_prob = float(sess.run(None, {input_name: img_input})[0][0][0])
         final_prob = cnn_prob
         result = "Malignant" if final_prob > 0.5 else "Benign"
         is_malignant = result == "Malignant"
