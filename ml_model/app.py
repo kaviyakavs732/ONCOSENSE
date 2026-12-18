@@ -1,9 +1,12 @@
+import os
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+
 from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
 import numpy as np
 import cv2
-import os
-import joblib
 import onnxruntime as ort
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image as RLImage
 from reportlab.lib.styles import getSampleStyleSheet
@@ -36,16 +39,15 @@ def health():
     return jsonify({"status": "ok", "models": "loaded"})
 
 print("Loading ONNX model...")
-sess = ort.InferenceSession("breast_cancer_cnn.onnx", providers=["CPUExecutionProvider"])
+opts = ort.SessionOptions()
+opts.intra_op_num_threads = 1
+opts.inter_op_num_threads = 1
+sess = ort.InferenceSession("breast_cancer_cnn.onnx", sess_options=opts, providers=["CPUExecutionProvider"])
 input_name = sess.get_inputs()[0].name
 print("ONNX loaded!")
 
-try:
-    rf_model = joblib.load("rf_model.pkl")
-    print("RF loaded!")
-except:
-    rf_model = None
-    print("RF not loaded, using CNN only")
+rf_model = None
+print("RF skipped to save memory")
 
 IMG_SIZE = 224
 
